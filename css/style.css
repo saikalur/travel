@@ -142,12 +142,25 @@ img { display: block; max-width: 100%; }
 }
 
 .card.soon .placeholder {
+  position: relative;
   aspect-ratio: 16 / 10;
   display: grid;
   place-items: center;
-  color: var(--muted-dim);
-  font-size: 2.4rem;
-  font-weight: 300;
+  overflow: hidden;
+}
+
+.card.soon .placeholder span {
+  transform: rotate(-18deg);
+  font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-top: 2px dashed var(--muted-dim);
+  border-bottom: 2px dashed var(--muted-dim);
+  padding: 8px 4px;
+  white-space: nowrap;
+  opacity: 0.85;
 }
 
 .card.soon h3 { color: var(--muted); }
