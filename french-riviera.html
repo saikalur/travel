@@ -36,6 +36,93 @@
 
   <main class="article wrap">
 
+    <figure class="figure map">
+      <svg viewBox="0 0 1000 400" role="img" aria-label="Schematic map of the route from Nice on the Mediterranean west to Bordeaux and the Atlantic. We flew into Nice and flew out of Bordeaux.">
+        <title>Our route — Mediterranean to Atlantic</title>
+        <defs>
+          <g id="plane">
+            <path d="M12 2 C12.55 2 13 2.5 13 3.3 L13 9.4 L21 14.1 L21 15.8 L13 13.1 L13 18.4 L15.2 20.1 L15.2 21.6 L12 20.6 L8.8 21.6 L8.8 20.1 L11 18.4 L11 13.1 L3 15.8 L3 14.1 L11 9.4 L11 3.3 C11 2.5 11.45 2 12 2 Z"/>
+          </g>
+        </defs>
+        <style>
+          .tn   { fill:#eef3fa; font:500 14px Inter,system-ui,sans-serif; }
+          .sea  { fill:#6ea8d8; font:600 20px Inter,system-ui,sans-serif; letter-spacing:.35em; opacity:.40; }
+          .mcap { fill:#e9b872; font:600 12.5px Inter,system-ui,sans-serif; letter-spacing:.03em; }
+          .grid { stroke:#2a3a54; stroke-width:1; opacity:.5; }
+        </style>
+
+        <rect x="0" y="0" width="1000" height="400" fill="#0f1a2b"/>
+
+        <!-- latitude / longitude graticule -->
+        <g class="grid">
+          <line x1="151.9" y1="95" x2="151.9" y2="330"/>
+          <line x1="240.3" y1="95" x2="240.3" y2="330"/>
+          <line x1="328.7" y1="95" x2="328.7" y2="330"/>
+          <line x1="417.2" y1="95" x2="417.2" y2="330"/>
+          <line x1="505.6" y1="95" x2="505.6" y2="330"/>
+          <line x1="594.1" y1="95" x2="594.1" y2="330"/>
+          <line x1="682.5" y1="95" x2="682.5" y2="330"/>
+          <line x1="770.9" y1="95" x2="770.9" y2="330"/>
+          <line x1="859.4" y1="95" x2="859.4" y2="330"/>
+          <line x1="90" y1="325" x2="930" y2="325"/>
+          <line x1="90" y1="275" x2="930" y2="275"/>
+          <line x1="90" y1="225" x2="930" y2="225"/>
+          <line x1="90" y1="175" x2="930" y2="175"/>
+          <line x1="90" y1="125" x2="930" y2="125"/>
+        </g>
+
+        <!-- sea labels -->
+        <text class="sea" x="720" y="356" text-anchor="middle">MEDITERRANEAN</text>
+        <text class="sea" transform="translate(58 250) rotate(-90)" text-anchor="middle">ATLANTIC</text>
+
+        <!-- route: the order we drove (not the actual roads) -->
+        <polyline points="883,255 891,252 896,251 827,298 687,233 583,264 448,304 189,141 226,136 181,121 133,166"
+          fill="none" stroke="#e9b872" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+        <polyline points="883,255 891,252 896,251 827,298 687,233 583,264 448,304 189,141 226,136 181,121 133,166"
+          fill="none" stroke="#e9b872" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+
+        <!-- town dots -->
+        <g fill="#e9b872" stroke="#0f1a2b" stroke-width="1.5">
+          <circle cx="891" cy="252" r="4"/>
+          <circle cx="896" cy="251" r="4"/>
+          <circle cx="827" cy="298" r="4.5"/>
+          <circle cx="687" cy="233" r="4.5"/>
+          <circle cx="583" cy="264" r="4.5"/>
+          <circle cx="448" cy="304" r="4.5"/>
+          <circle cx="226" cy="136" r="4.5"/>
+          <circle cx="181" cy="121" r="4.5"/>
+          <circle cx="133" cy="166" r="4.5"/>
+        </g>
+        <!-- arrival & departure airports, emphasised -->
+        <circle cx="883" cy="255" r="6" fill="#0f1a2b" stroke="#e9b872" stroke-width="2.4"/>
+        <circle cx="883" cy="255" r="2.4" fill="#e9b872"/>
+        <circle cx="189" cy="141" r="6" fill="#0f1a2b" stroke="#e9b872" stroke-width="2.4"/>
+        <circle cx="189" cy="141" r="2.4" fill="#e9b872"/>
+
+        <!-- town labels -->
+        <text class="tn" x="885" y="278" text-anchor="middle">Nice · Èze · Monaco</text>
+        <text class="tn" x="827" y="316" text-anchor="middle">Saint-Tropez</text>
+        <text class="tn" x="687" y="219" text-anchor="middle">Provence</text>
+        <text class="tn" x="583" y="283" text-anchor="middle">Montpellier</text>
+        <text class="tn" x="448" y="322" text-anchor="middle">Carcassonne</text>
+        <text class="tn" x="185" y="161" text-anchor="middle">Bordeaux</text>
+        <text class="tn" x="246" y="133" text-anchor="start">Saint-Émilion</text>
+        <text class="tn" x="181" y="106" text-anchor="middle">Médoc</text>
+        <text class="tn" x="118" y="183" text-anchor="start">Dune du Pilat</text>
+
+        <!-- fly IN: descending into Nice -->
+        <path d="M966 158 Q946 232 886 253" fill="none" stroke="#9fb0c9" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round" opacity="0.6"/>
+        <g fill="#f3f6fb" transform="translate(948 196) rotate(227) scale(1.25) translate(-12 -12)"><use href="#plane"/></g>
+        <text class="mcap" x="968" y="150" text-anchor="end">Fly in · Nice</text>
+
+        <!-- fly OUT: climbing away from Bordeaux -->
+        <path d="M189 139 Q147 98 110 80" fill="none" stroke="#9fb0c9" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round" opacity="0.6"/>
+        <g fill="#f3f6fb" transform="translate(110 80) rotate(-52) scale(1.25) translate(-12 -12)"><use href="#plane"/></g>
+        <text class="mcap" x="70" y="52" text-anchor="start">Fly out · Bordeaux</text>
+      </svg>
+      <figcaption>Towns are placed by latitude and longitude; the line is the order we drove — not the actual roads. We flew into Nice and out of Bordeaux.</figcaption>
+    </figure>
+
     <p class="intro">The drive, east to west — from the glittering Riviera to the big reds of Bordeaux and a surprise on the Atlantic coast.</p>
 
     <div class="info blue">
