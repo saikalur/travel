@@ -355,6 +355,13 @@ img { display: block; max-width: 100%; }
 .figure.tall img { aspect-ratio: 4/5; max-height: 640px; }
 .figure.map { max-width: 900px; margin: 26px auto 14px; background: #0f1a2b; }
 .figure.map svg { width: 100%; height: auto; display: block; }
+/* two-up photo row */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0; }
+.duo .figure { margin: 0; }
+.duo .figure img { aspect-ratio: 4/3; }
+.duo.wide .figure img { aspect-ratio: 3/2; }
+.duo.tall .figure img { aspect-ratio: 4/5; max-height: 560px; }
+
 .figure figcaption {
   padding: 10px 16px;
   background: var(--card);
@@ -456,6 +463,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 720px) {
   .hero .sub { white-space: normal; }   /* phones can't fit one line; allow wrap */
   .grid { grid-template-columns: 1fr; gap: 22px; }
+  .duo { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stop-dist { margin-left: 0; }
   .stop-head { gap: 12px; flex-wrap: wrap; }
