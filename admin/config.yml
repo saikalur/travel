@@ -1,0 +1,53 @@
+backend:
+  name: github
+  repo: saikalur/travel
+  branch: main
+  # The OAuth helper you deploy (e.g. a Cloudflare Worker). Replace the host below
+  # with your Worker's URL — keep the https:// and no trailing slash.
+  base_url: https://REPLACE-WITH-YOUR-OAUTH-WORKER.workers.dev
+
+# Decap requires a media folder even if you don't upload images here.
+media_folder: images/uploads
+public_folder: /images/uploads
+
+# Commit message wording in your Git history
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: trips
+    label: Trips
+    label_singular: Trip
+    description: Every trip we've taken, by year.
+    folder: trips
+    create: true
+    slug: "{{year}}-{{slug}}"
+    identifier_field: title
+    summary: "{{year}} — {{title}}"
+    sortable_fields:
+      - year
+      - title
+      - date
+    view_filters:
+      - label: "2026"
+        field: year
+        pattern: 2026
+      - label: "2025"
+        field: year
+        pattern: 2025
+    fields:
+      - { name: title, label: Trip, widget: string }
+      - { name: year, label: Year, widget: number, value_type: int, min: 1990, max: 2100, default: 2026 }
+      - name: date
+        label: Dates (if known)
+        widget: datetime
+        required: false
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        picker_utc: true
+        hint: "Leave blank if you only know the year."
+      - { name: location, label: Location, widget: string, required: false }
+      - { name: people, label: Who went / occasion, widget: string, required: false }
+      - { name: link, label: Guide page (optional), widget: string, required: false, hint: "e.g. japan.html — if this trip has a write-up." }
+      - { name: body, label: Notes, widget: markdown, required: false }
