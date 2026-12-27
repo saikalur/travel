@@ -1,0 +1,38 @@
+trips:
+  - title: "Egypt"
+    year: 2026
+    location: "Cairo · Luxor · the Nile"
+    people: "Family vacation"
+    link: "egypt.html"
+  - title: "Spain"
+    year: 2026
+    location: "Madrid · Toledo · Barcelona · Alicante · Seville"
+    people: "European getaway"
+    link: "spain.html"
+  - title: "Southern France (French Riviera)"
+    year: 2026
+    location: "Nice · Montpellier · Carcassonne · Monte-Carlo · St-Tropez"
+    people: "30th anniversary"
+    link: "french-riviera.html"
+  - title: "Yellowstone & Grand Teton"
+    year: 2026
+    location: "Wyoming"
+    people: "Milestone birthday"
+    link: "yellowstone.html"
+  - title: "New Mexico"
+    year: 2026
+    location: "Santa Fe · Taos · Albuquerque"
+    people: "A trip with friends"
+    link: "new-mexico.html"
+  - title: "Japan"
+    year: 2025
+    date: "2025-09-10"
+    location: "Tokyo · Osaka · Kyoto · Hiroshima · Nagasaki"
+    people: "A journey east"
+    link: "japan.html"
+  - title: "Holland & Belgium"
+    year: 2025
+    date: "2025-06-13"
+    location: "Amsterdam · Zaanse Schans · Giethoorn · The Hague · Bruges · Ghent"
+    people: "A short trip on the way home"
+    link: "holland-belgium.html"

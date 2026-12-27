@@ -1,15 +1,16 @@
 # Trips Admin (Decap CMS) — setup
 
 The admin lives at **https://travel.kalur.com/admin/**. It lets you list, add and
-edit trips through a form; each change is committed to this repo (the `trips/`
-folder). You sign in with your **GitHub account** — no shared password.
+edit trips through a form; all trips live in one file (`data/trips.yml`), so you
+can edit several and **Publish once**. You sign in with your **GitHub account** —
+no shared password.
 
 Because the site is on GitHub Pages (static hosting), sign-in needs one small
 free helper you deploy once: a Cloudflare Worker that holds the OAuth secret.
 After that, you never touch it again.
 
-> Privacy note: this repo is **public**, so everything in `trips/` is publicly
-> visible on GitHub even though `/admin` requires login. The login protects
+> Privacy note: this repo is **public**, so everything in `data/trips.yml` is
+> publicly visible on GitHub even though `/admin` requires login. The login protects
 > *editing*, not the data.
 
 ---
@@ -58,15 +59,18 @@ Commit and push. (Tell Claude the Worker URL and this edit can be done for you.)
 
 ### 4. Use it
 Open **https://travel.kalur.com/admin/**, click **Login with GitHub**, approve
-once, and you're in. Add a trip → it commits to `trips/` and goes live.
+once, and you're in. Edit any trips in the list, add new ones, then click
+**Publish once** → one commit to `data/trips.yml` and it goes live.
 
 ---
 
 ## Notes
-- The `trips/` folder is seeded with the six trips already published on the site.
+- All trips live in one file, `data/trips.yml`, edited as a single list in the
+  CMS — so you can change several and publish in one commit. It's seeded with the
+  trips already published on the site.
   Your full hand-written history (`trips.md`) is kept **locally, uncommitted** —
   it was held back because this repo is public and it contains private names and
   family events. To publish it, either make the repo private, or decide it's okay
   as public and have it imported.
-- Each trip file has `title`, `year`, and optional `date`, `location`,
+- Each trip has `title`, `year`, and optional `date`, `location`,
   `people`, `link` (to a guide page), and `notes`.
