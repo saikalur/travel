@@ -31,10 +31,10 @@ collections:
     view_filters:
       - label: "2026"
         field: year
-        pattern: 2026
+        pattern: "2026"
       - label: "2025"
         field: year
-        pattern: 2025
+        pattern: "2025"
     fields:
       - { name: title, label: Trip, widget: string }
       - { name: year, label: Year, widget: number, value_type: int, min: 1990, max: 2100, default: 2026 }
