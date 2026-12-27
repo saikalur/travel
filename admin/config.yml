@@ -2,9 +2,8 @@ backend:
   name: github
   repo: saikalur/travel
   branch: main
-  # The OAuth helper you deploy (e.g. a Cloudflare Worker). Replace the host below
-  # with your Worker's URL — keep the https:// and no trailing slash.
-  base_url: https://REPLACE-WITH-YOUR-OAUTH-WORKER.workers.dev
+  # OAuth helper (Cloudflare Worker) that handles GitHub sign-in.
+  base_url: https://travel-cms-auth.apps-38b.workers.dev
 
 # Decap requires a media folder even if you don't upload images here.
 media_folder: images/uploads
