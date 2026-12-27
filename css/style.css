@@ -129,6 +129,9 @@ img { display: block; max-width: 100%; }
 
 .year .grid { padding: 26px 0 46px; }
 
+/* Odd number of tiles: last tile spans the full width of the two above it */
+.grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
 .card {
   background: var(--card);
   border: 1px solid var(--line);
